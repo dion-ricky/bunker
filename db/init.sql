@@ -1,7 +1,9 @@
-CREATE TABLE IF NOT EXISTS hello (
+CREATE TABLE IF NOT EXISTS bunker (
     id SERIAL PRIMARY KEY,
-    message TEXT NOT NULL
+    date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    date_modified TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    deleted BOOLEAN DEFAULT FALSE,
+    title TEXT NOT NULL,
+    subtitle TEXT,
+    payload TEXT NOT NULL
 );
-
-DELETE FROM hello;
-INSERT INTO hello (id, message) VALUES (1, 'Guten morgen!');
