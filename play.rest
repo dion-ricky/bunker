@@ -1,2 +1,14 @@
 ###
-GET http://localhost:9090/
+
+GET http://localhost:9898/api/bunkers/1
+
+
+###
+POST http://localhost:9898/api/bunkers
+content-type: application/json
+
+{
+  "title": "google.com",
+  "subtitle": "my-email@gmail.com",
+  "payload": "{}"
+}

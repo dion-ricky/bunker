@@ -1,24 +1,18 @@
 mod db;
 mod crypto;
+mod api;
+mod spec;
 use std::{io};
-use actix_web::{get, App, HttpResponse, HttpServer, Responder};
-use rusqlite::Connection;
+use actix_web::{App, HttpServer, web};
 use clap::Parser;
 
-#[get("/")]
-async fn index() -> impl Responder {
-    let conn = Connection::open("db/database.db").unwrap();
-    let mut stmt = conn.prepare("SELECT message FROM hello WHERE id = 1").unwrap();
-    let message: String = stmt.query_row([], |row| row.get(0)).unwrap();
-    HttpResponse::Ok().body(message)
-}
 
 #[actix_web::main]
 async fn serve(port: &str) -> std::io::Result<()> {
-    HttpServer::new(|| {
-        App::new()
-            .service(index)
-    })
+        HttpServer::new(|| {
+            App::new()
+                .service(web::scope("/api").configure(api::config))
+        })
     .bind(format!("127.0.0.1:{}", port))?
     .run()
     .await

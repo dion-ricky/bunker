@@ -3,16 +3,16 @@ use aes_gcm::{
 };
 use argon2::Argon2;
 
-pub fn encrypt(data: &[u8], key: Key<Aes256Gcm>, nonce: &[u8]) -> Vec<u8> {
+pub fn encrypt(data: &[u8], key: Key<Aes256Gcm>, nonce: &[u8]) -> Result<Vec<u8>, aes_gcm::aead::Error> {
     let cipher = Aes256Gcm::new(&key);
     let nonce = Nonce::from_slice(nonce);
-    cipher.encrypt(nonce, data).unwrap()
+    cipher.encrypt(nonce, data)
 }
 
-pub fn decrypt(nonce: &[u8], ciphertext: &[u8], key: Key<Aes256Gcm>) -> Vec<u8> {
+pub fn decrypt(nonce: &[u8], ciphertext: &[u8], key: Key<Aes256Gcm>) -> Result<Vec<u8>, aes_gcm::aead::Error> {
     let cipher = Aes256Gcm::new(&key);
     let nonce = Nonce::from_slice(nonce);
-    cipher.decrypt(nonce, ciphertext).unwrap()
+    cipher.decrypt(nonce, ciphertext)
 }
 
 pub fn generate_key(master_key: &[u8], salt: &[u8]) -> Key<Aes256Gcm> {
