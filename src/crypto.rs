@@ -15,6 +15,12 @@ pub fn decrypt(nonce: &[u8], ciphertext: &[u8], key: Key<Aes256Gcm>) -> Result<V
     cipher.decrypt(nonce, ciphertext)
 }
 
+pub fn generate_random_bytes(len: usize) -> Vec<u8> {
+    let mut bytes = vec![0u8; len];
+    OsRng.fill_bytes(&mut bytes);
+    bytes
+}
+
 pub fn generate_key(master_key: &[u8], salt: &[u8]) -> Key<Aes256Gcm> {
     let mut key = [0u8; 32];
     Argon2::default().hash_password_into(master_key, salt, &mut key).unwrap();

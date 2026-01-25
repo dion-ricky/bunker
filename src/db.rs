@@ -1,5 +1,6 @@
 use crate::crypto;
 use crate::spec::Bunker;
+use aes_gcm::{Aes256Gcm, Key};
 use rusqlite::{Connection, Result, params};
 
 pub const DB_PATH: &str = "db/data.db";
@@ -8,6 +9,34 @@ pub fn init() {
     let conn = Connection::open(DB_PATH).unwrap();
     // Run init.sql to set up the database.
     conn.execute_batch(include_str!("../db/init.sql")).unwrap();
+
+    let key = crypto::generate_random_bytes(32);
+    let salt = crypto::generate_salt();
+    let db_key = crypto::generate_key(&key, &salt);
+
+    insert_bunker(&Bunker {
+        id: Some(1),
+        date_created: None,
+        date_modified: None,
+        deleted: None,
+        title: "db_key".to_string(),
+        subtitle: None,
+        payload: hex::encode(db_key),
+    })
+    .unwrap();
+}
+
+pub fn get_db_key() -> Result<Key<Aes256Gcm>> {
+    let conn = Connection::open(DB_PATH)?;
+    let mut stmt = conn.prepare("SELECT payload FROM bunker WHERE id = 1")?;
+    let mut rows = stmt.query([])?;
+    if let Some(row) = rows.next()? {
+        let key_hex: String = row.get(0)?;
+        let key_bytes = hex::decode(key_hex).unwrap();
+        Ok(*Key::<Aes256Gcm>::from_slice(&key_bytes))
+    } else {
+        Err(rusqlite::Error::QueryReturnedNoRows)
+    }
 }
 
 // --- Bunker DB Wrappers ---

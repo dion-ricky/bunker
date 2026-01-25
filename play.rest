@@ -1,7 +1,10 @@
 ###
 
-GET http://localhost:9898/api/bunkers/1
+GET http://localhost:9898/api/bunkers/4
 
+
+###
+GET http://localhost:9898/api/bunkers/4/decrypted
 
 ###
 POST http://localhost:9898/api/bunkers
@@ -10,5 +13,8 @@ content-type: application/json
 {
   "title": "google.com",
   "subtitle": "my-email@gmail.com",
-  "payload": "{}"
+  "payload": "{\"username\":\"my-username\",\"password\":\"my-password\"}"
 }
+
+###
+DELETE http://localhost:9898/api/bunkers/2
