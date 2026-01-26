@@ -1,10 +1,10 @@
 ###
 
-GET http://localhost:9898/api/bunkers/4
+GET http://localhost:9898/api/bunkers/2
 
 
 ###
-GET http://localhost:9898/api/bunkers/4/decrypted
+GET http://localhost:9898/api/bunkers/2/decrypted
 
 ###
 POST http://localhost:9898/api/bunkers
@@ -18,3 +18,15 @@ content-type: application/json
 
 ###
 DELETE http://localhost:9898/api/bunkers/2
+
+
+###
+POST http://localhost:9898/api/unseal
+content-type: application/json
+
+{
+  "master_key": "foo-bar"
+}
+
+###
+POST http://localhost:9898/api/seal

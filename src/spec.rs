@@ -10,3 +10,8 @@ pub struct Bunker {
     pub subtitle: Option<String>,
     pub payload: String,
 }
+
+#[derive(Serialize, Deserialize)]
+pub struct UnsealRequest {
+    pub master_key: String,
+}
